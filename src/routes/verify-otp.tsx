@@ -8,9 +8,10 @@ interface OtpSearch {
 }
 
 export const Route = createFileRoute("/verify-otp")({
-  validateSearch: (search: Record<string, unknown>): OtpSearch => ({
-    purpose: search.purpose === "reset" ? "reset" : search.purpose === "register" ? "register" : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): OtpSearch => {
+    const purpose = search["purpose"];
+    return purpose === "reset" || purpose === "register" ? { purpose } : {};
+  },
   head: () => ({
     meta: [
       { title: "Verifikasi Akun · Ekosistem Sepak Bola" },

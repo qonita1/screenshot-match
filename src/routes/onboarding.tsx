@@ -10,9 +10,10 @@ interface OnboardingSearch {
 }
 
 export const Route = createFileRoute("/onboarding")({
-  validateSearch: (search: Record<string, unknown>): OnboardingSearch => ({
-    role: typeof search.role === "string" && isRoleId(search.role) ? search.role : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): OnboardingSearch => {
+    const role = search["role"];
+    return typeof role === "string" && isRoleId(role) ? { role } : {};
+  },
   head: () => ({
     meta: [
       { title: "Onboarding · Ekosistem Sepak Bola" },

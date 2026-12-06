@@ -124,7 +124,7 @@ export function ParentDashboard({ overview }: { overview: ParentOverview }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <SectionCard title="Laporan perkembangan" description={active?.player.fullName} contentClassName="py-1">
+        <SectionCard title="Laporan perkembangan" {...(active ? { description: active.player.fullName } : {})} contentClassName="py-1">
           {childNotes.length ? (
             <ul className="divide-y">
               {childNotes.map((d) => (

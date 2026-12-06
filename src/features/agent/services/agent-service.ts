@@ -12,7 +12,7 @@ export function canUseAgent(agentId: AgentId, role: RoleId): boolean {
   return AGENTS[agentId].allowedRoles.includes(role);
 }
 
-export function filterContext(agentId: AgentId, context: AgentRequest["context"] = {}): AgentRequest["context"] {
+export function filterContext(agentId: AgentId, context: AgentRequest["context"] = {}): NonNullable<AgentRequest["context"]> {
   const allowed = new Set<AgentContextKey>(AGENTS[agentId].contextKeys);
   return Object.fromEntries(Object.entries(context).filter(([key]) => allowed.has(key as AgentContextKey)));
 }

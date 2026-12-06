@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Every configured navigation destination must have a matching file-based route; unfinished destinations use the shared ModulePlaceholder so typed links remain valid without implying completed functionality.
+- Omit absent optional fields from service results and search validators rather than passing undefined, preserving strict optional-property contracts.

@@ -24,7 +24,7 @@ export function FootballIdView({ passport }: { passport: PlayerPassport }) {
         actions={<Button variant="outline" onClick={copy}><Copy /> Salin ID</Button>}
       />
       <div className="grid gap-6 lg:grid-cols-2">
-        <FootballIdCard player={player} organizationName={organization?.name} teamName={team?.name} />
+        <FootballIdCard player={player} {...(organization ? { organizationName: organization.name } : {})} {...(team ? { teamName: team.name } : {})} />
         <SectionCard title="Kepemilikan & privasi">
           <ul className="space-y-4 text-sm">
             <li className="flex gap-3">

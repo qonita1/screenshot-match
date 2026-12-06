@@ -21,10 +21,12 @@ export const mockPlatformApi: PlatformApi = {
     const player = db.players.find((p) => p.id === playerId);
     if (!player) throw new Error("Pemain tidak ditemukan");
     const matchIds = db.playerMatchIds[playerId] ?? [];
+    const organization = db.organizations.find((o) => o.id === player.currentOrganizationId);
+    const team = db.teams.find((t) => t.id === player.currentTeamId);
     return delay({
       player,
-      organization: db.organizations.find((o) => o.id === player.currentOrganizationId),
-      team: db.teams.find((t) => t.id === player.currentTeamId),
+      ...(organization ? { organization } : {}),
+      ...(team ? { team } : {}),
       relationships: db.relationships.filter((r) => r.playerId === playerId),
       journey: db.journey.filter((j) => j.playerId === playerId),
       matches: db.matches.filter((m) => matchIds.includes(m.id)),
@@ -42,7 +44,10 @@ export const mockPlatformApi: PlatformApi = {
       .filter((p) => p.currentOrganizationId === organizationId)
       .filter((p) => !teamId || p.currentTeamId === teamId)
       .filter((p) => !q || p.fullName.toLowerCase().includes(q) || p.footballId.value.toLowerCase().includes(q))
-      .map((p) => ({ ...p, teamName: teamName(p.currentTeamId) }));
+      .map((p) => {
+        const name = teamName(p.currentTeamId);
+        return { ...p, ...(name === undefined ? {} : { teamName: name }) };
+      });
     const start = (page - 1) * pageSize;
     return delay({ items: filtered.slice(start, start + pageSize), total: filtered.length, page, pageSize });
   },
@@ -76,12 +81,16 @@ export const mockPlatformApi: PlatformApi = {
     const kidTeams = kids.map((k) => k.currentTeamId);
     return delay({
       guardian,
-      children: kids.map((player, i) => ({
-        player,
-        teamName: teamName(player.currentTeamId),
-        organizationName: db.organizations.find((o) => o.id === player.currentOrganizationId)?.name,
-        attendanceRate: i === 0 ? 93 : 81,
-      })),
+      children: kids.map((player, i) => {
+        const name = teamName(player.currentTeamId);
+        const organizationName = db.organizations.find((o) => o.id === player.currentOrganizationId)?.name;
+        return {
+          player,
+          ...(name === undefined ? {} : { teamName: name }),
+          ...(organizationName === undefined ? {} : { organizationName }),
+          attendanceRate: i === 0 ? 93 : 81,
+        };
+      }),
       upcomingTraining: db.trainingSessions
         .filter((s) => kidTeams.includes(s.teamId) && isUpcoming(s.date) && s.status === "scheduled")
         .map((s) => {

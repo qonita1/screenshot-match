@@ -19,11 +19,24 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SelectRoleRouteImport } from './routes/select-role'
 import { Route as VerifyOtpRouteImport } from './routes/verify-otp'
 import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppCoachRouteImport } from './routes/app.coach'
+import { Route as AppScoutRouteImport } from './routes/app.scout'
 import { Route as AppParentIndexRouteImport } from './routes/app.parent.index'
 import { Route as AppParentConsentRouteImport } from './routes/app.parent.consent'
 import { Route as AppParentPaymentsRouteImport } from './routes/app.parent.payments'
 import { Route as AppPlayerIndexRouteImport } from './routes/app.player.index'
 import { Route as AppPlayerFootballIdRouteImport } from './routes/app.player.football-id'
+import { Route as AppSsbIndexRouteImport } from './routes/app.ssb.index'
+import { Route as AppSsbSectionRouteImport } from './routes/app.ssb.$section'
+import { Route as AppSsbFinanceRouteImport } from './routes/app.ssb.finance'
+import { Route as AppSsbPlayersRouteImport } from './routes/app.ssb.players'
+import { Route as AppSsbTeamsRouteImport } from './routes/app.ssb.teams'
+import { Route as AppSsbTrainingRouteImport } from './routes/app.ssb.training'
+import { Route as AppTournamentIndexRouteImport } from './routes/app.tournament.index'
+import { Route as AppTournamentSectionRouteImport } from './routes/app.tournament.$section'
+import { Route as AppTournamentScheduleRouteImport } from './routes/app.tournament.schedule'
+import { Route as AppTournamentStandingsRouteImport } from './routes/app.tournament.standings'
+import { Route as AppTournamentTeamsRouteImport } from './routes/app.tournament.teams'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -75,6 +88,16 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCoachRoute = AppCoachRouteImport.update({
+  id: '/coach',
+  path: '/coach',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppScoutRoute = AppScoutRouteImport.update({
+  id: '/scout',
+  path: '/scout',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppParentIndexRoute = AppParentIndexRouteImport.update({
   id: '/parent/',
   path: '/parent/',
@@ -100,6 +123,61 @@ const AppPlayerFootballIdRoute = AppPlayerFootballIdRouteImport.update({
   path: '/player/football-id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSsbIndexRoute = AppSsbIndexRouteImport.update({
+  id: '/ssb/',
+  path: '/ssb/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSsbSectionRoute = AppSsbSectionRouteImport.update({
+  id: '/ssb/$section',
+  path: '/ssb/$section',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSsbFinanceRoute = AppSsbFinanceRouteImport.update({
+  id: '/ssb/finance',
+  path: '/ssb/finance',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSsbPlayersRoute = AppSsbPlayersRouteImport.update({
+  id: '/ssb/players',
+  path: '/ssb/players',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSsbTeamsRoute = AppSsbTeamsRouteImport.update({
+  id: '/ssb/teams',
+  path: '/ssb/teams',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSsbTrainingRoute = AppSsbTrainingRouteImport.update({
+  id: '/ssb/training',
+  path: '/ssb/training',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTournamentIndexRoute = AppTournamentIndexRouteImport.update({
+  id: '/tournament/',
+  path: '/tournament/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTournamentSectionRoute = AppTournamentSectionRouteImport.update({
+  id: '/tournament/$section',
+  path: '/tournament/$section',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTournamentScheduleRoute = AppTournamentScheduleRouteImport.update({
+  id: '/tournament/schedule',
+  path: '/tournament/schedule',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTournamentStandingsRoute = AppTournamentStandingsRouteImport.update({
+  id: '/tournament/standings',
+  path: '/tournament/standings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTournamentTeamsRoute = AppTournamentTeamsRouteImport.update({
+  id: '/tournament/teams',
+  path: '/tournament/teams',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -111,12 +189,25 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/select-role': typeof SelectRoleRoute
   '/verify-otp': typeof VerifyOtpRoute
+  '/app/coach': typeof AppCoachRoute
+  '/app/scout': typeof AppScoutRoute
   '/app/': typeof AppIndexRoute
   '/app/parent/consent': typeof AppParentConsentRoute
   '/app/parent/payments': typeof AppParentPaymentsRoute
   '/app/player/football-id': typeof AppPlayerFootballIdRoute
+  '/app/ssb/$section': typeof AppSsbSectionRoute
+  '/app/ssb/finance': typeof AppSsbFinanceRoute
+  '/app/ssb/players': typeof AppSsbPlayersRoute
+  '/app/ssb/teams': typeof AppSsbTeamsRoute
+  '/app/ssb/training': typeof AppSsbTrainingRoute
+  '/app/tournament/$section': typeof AppTournamentSectionRoute
+  '/app/tournament/schedule': typeof AppTournamentScheduleRoute
+  '/app/tournament/standings': typeof AppTournamentStandingsRoute
+  '/app/tournament/teams': typeof AppTournamentTeamsRoute
   '/app/parent/': typeof AppParentIndexRoute
   '/app/player/': typeof AppPlayerIndexRoute
+  '/app/ssb/': typeof AppSsbIndexRoute
+  '/app/tournament/': typeof AppTournamentIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -127,12 +218,25 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/select-role': typeof SelectRoleRoute
   '/verify-otp': typeof VerifyOtpRoute
+  '/app/coach': typeof AppCoachRoute
+  '/app/scout': typeof AppScoutRoute
   '/app': typeof AppIndexRoute
   '/app/parent/consent': typeof AppParentConsentRoute
   '/app/parent/payments': typeof AppParentPaymentsRoute
   '/app/player/football-id': typeof AppPlayerFootballIdRoute
+  '/app/ssb/$section': typeof AppSsbSectionRoute
+  '/app/ssb/finance': typeof AppSsbFinanceRoute
+  '/app/ssb/players': typeof AppSsbPlayersRoute
+  '/app/ssb/teams': typeof AppSsbTeamsRoute
+  '/app/ssb/training': typeof AppSsbTrainingRoute
+  '/app/tournament/$section': typeof AppTournamentSectionRoute
+  '/app/tournament/schedule': typeof AppTournamentScheduleRoute
+  '/app/tournament/standings': typeof AppTournamentStandingsRoute
+  '/app/tournament/teams': typeof AppTournamentTeamsRoute
   '/app/parent': typeof AppParentIndexRoute
   '/app/player': typeof AppPlayerIndexRoute
+  '/app/ssb': typeof AppSsbIndexRoute
+  '/app/tournament': typeof AppTournamentIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -145,12 +249,25 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/select-role': typeof SelectRoleRoute
   '/verify-otp': typeof VerifyOtpRoute
+  '/app/coach': typeof AppCoachRoute
+  '/app/scout': typeof AppScoutRoute
   '/app/': typeof AppIndexRoute
   '/app/parent/consent': typeof AppParentConsentRoute
   '/app/parent/payments': typeof AppParentPaymentsRoute
   '/app/player/football-id': typeof AppPlayerFootballIdRoute
+  '/app/ssb/$section': typeof AppSsbSectionRoute
+  '/app/ssb/finance': typeof AppSsbFinanceRoute
+  '/app/ssb/players': typeof AppSsbPlayersRoute
+  '/app/ssb/teams': typeof AppSsbTeamsRoute
+  '/app/ssb/training': typeof AppSsbTrainingRoute
+  '/app/tournament/$section': typeof AppTournamentSectionRoute
+  '/app/tournament/schedule': typeof AppTournamentScheduleRoute
+  '/app/tournament/standings': typeof AppTournamentStandingsRoute
+  '/app/tournament/teams': typeof AppTournamentTeamsRoute
   '/app/parent/': typeof AppParentIndexRoute
   '/app/player/': typeof AppPlayerIndexRoute
+  '/app/ssb/': typeof AppSsbIndexRoute
+  '/app/tournament/': typeof AppTournamentIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -164,12 +281,25 @@ export interface FileRouteTypes {
     | '/register'
     | '/select-role'
     | '/verify-otp'
+    | '/app/coach'
+    | '/app/scout'
     | '/app/'
     | '/app/parent/consent'
     | '/app/parent/payments'
     | '/app/player/football-id'
+    | '/app/ssb/$section'
+    | '/app/ssb/finance'
+    | '/app/ssb/players'
+    | '/app/ssb/teams'
+    | '/app/ssb/training'
+    | '/app/tournament/$section'
+    | '/app/tournament/schedule'
+    | '/app/tournament/standings'
+    | '/app/tournament/teams'
     | '/app/parent/'
     | '/app/player/'
+    | '/app/ssb/'
+    | '/app/tournament/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -180,12 +310,25 @@ export interface FileRouteTypes {
     | '/register'
     | '/select-role'
     | '/verify-otp'
+    | '/app/coach'
+    | '/app/scout'
     | '/app'
     | '/app/parent/consent'
     | '/app/parent/payments'
     | '/app/player/football-id'
+    | '/app/ssb/$section'
+    | '/app/ssb/finance'
+    | '/app/ssb/players'
+    | '/app/ssb/teams'
+    | '/app/ssb/training'
+    | '/app/tournament/$section'
+    | '/app/tournament/schedule'
+    | '/app/tournament/standings'
+    | '/app/tournament/teams'
     | '/app/parent'
     | '/app/player'
+    | '/app/ssb'
+    | '/app/tournament'
   id:
     | '__root__'
     | '/'
@@ -197,12 +340,25 @@ export interface FileRouteTypes {
     | '/register'
     | '/select-role'
     | '/verify-otp'
+    | '/app/coach'
+    | '/app/scout'
     | '/app/'
     | '/app/parent/consent'
     | '/app/parent/payments'
     | '/app/player/football-id'
+    | '/app/ssb/$section'
+    | '/app/ssb/finance'
+    | '/app/ssb/players'
+    | '/app/ssb/teams'
+    | '/app/ssb/training'
+    | '/app/tournament/$section'
+    | '/app/tournament/schedule'
+    | '/app/tournament/standings'
+    | '/app/tournament/teams'
     | '/app/parent/'
     | '/app/player/'
+    | '/app/ssb/'
+    | '/app/tournament/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -289,6 +445,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/coach': {
+      id: '/app/coach'
+      path: '/coach'
+      fullPath: '/app/coach'
+      preLoaderRoute: typeof AppCoachRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/scout': {
+      id: '/app/scout'
+      path: '/scout'
+      fullPath: '/app/scout'
+      preLoaderRoute: typeof AppScoutRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/parent/': {
       id: '/app/parent/'
       path: '/parent'
@@ -324,25 +494,128 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPlayerFootballIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/ssb/': {
+      id: '/app/ssb/'
+      path: '/ssb'
+      fullPath: '/app/ssb/'
+      preLoaderRoute: typeof AppSsbIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/ssb/$section': {
+      id: '/app/ssb/$section'
+      path: '/ssb/$section'
+      fullPath: '/app/ssb/$section'
+      preLoaderRoute: typeof AppSsbSectionRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/ssb/finance': {
+      id: '/app/ssb/finance'
+      path: '/ssb/finance'
+      fullPath: '/app/ssb/finance'
+      preLoaderRoute: typeof AppSsbFinanceRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/ssb/players': {
+      id: '/app/ssb/players'
+      path: '/ssb/players'
+      fullPath: '/app/ssb/players'
+      preLoaderRoute: typeof AppSsbPlayersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/ssb/teams': {
+      id: '/app/ssb/teams'
+      path: '/ssb/teams'
+      fullPath: '/app/ssb/teams'
+      preLoaderRoute: typeof AppSsbTeamsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/ssb/training': {
+      id: '/app/ssb/training'
+      path: '/ssb/training'
+      fullPath: '/app/ssb/training'
+      preLoaderRoute: typeof AppSsbTrainingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tournament/': {
+      id: '/app/tournament/'
+      path: '/tournament'
+      fullPath: '/app/tournament/'
+      preLoaderRoute: typeof AppTournamentIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tournament/$section': {
+      id: '/app/tournament/$section'
+      path: '/tournament/$section'
+      fullPath: '/app/tournament/$section'
+      preLoaderRoute: typeof AppTournamentSectionRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tournament/schedule': {
+      id: '/app/tournament/schedule'
+      path: '/tournament/schedule'
+      fullPath: '/app/tournament/schedule'
+      preLoaderRoute: typeof AppTournamentScheduleRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tournament/standings': {
+      id: '/app/tournament/standings'
+      path: '/tournament/standings'
+      fullPath: '/app/tournament/standings'
+      preLoaderRoute: typeof AppTournamentStandingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tournament/teams': {
+      id: '/app/tournament/teams'
+      path: '/tournament/teams'
+      fullPath: '/app/tournament/teams'
+      preLoaderRoute: typeof AppTournamentTeamsRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
+  AppCoachRoute: typeof AppCoachRoute
+  AppScoutRoute: typeof AppScoutRoute
   AppIndexRoute: typeof AppIndexRoute
   AppParentConsentRoute: typeof AppParentConsentRoute
   AppParentPaymentsRoute: typeof AppParentPaymentsRoute
   AppPlayerFootballIdRoute: typeof AppPlayerFootballIdRoute
+  AppSsbSectionRoute: typeof AppSsbSectionRoute
+  AppSsbFinanceRoute: typeof AppSsbFinanceRoute
+  AppSsbPlayersRoute: typeof AppSsbPlayersRoute
+  AppSsbTeamsRoute: typeof AppSsbTeamsRoute
+  AppSsbTrainingRoute: typeof AppSsbTrainingRoute
+  AppTournamentSectionRoute: typeof AppTournamentSectionRoute
+  AppTournamentScheduleRoute: typeof AppTournamentScheduleRoute
+  AppTournamentStandingsRoute: typeof AppTournamentStandingsRoute
+  AppTournamentTeamsRoute: typeof AppTournamentTeamsRoute
   AppParentIndexRoute: typeof AppParentIndexRoute
   AppPlayerIndexRoute: typeof AppPlayerIndexRoute
+  AppSsbIndexRoute: typeof AppSsbIndexRoute
+  AppTournamentIndexRoute: typeof AppTournamentIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppCoachRoute: AppCoachRoute,
+  AppScoutRoute: AppScoutRoute,
   AppIndexRoute: AppIndexRoute,
   AppParentConsentRoute: AppParentConsentRoute,
   AppParentPaymentsRoute: AppParentPaymentsRoute,
   AppPlayerFootballIdRoute: AppPlayerFootballIdRoute,
+  AppSsbSectionRoute: AppSsbSectionRoute,
+  AppSsbFinanceRoute: AppSsbFinanceRoute,
+  AppSsbPlayersRoute: AppSsbPlayersRoute,
+  AppSsbTeamsRoute: AppSsbTeamsRoute,
+  AppSsbTrainingRoute: AppSsbTrainingRoute,
+  AppTournamentSectionRoute: AppTournamentSectionRoute,
+  AppTournamentScheduleRoute: AppTournamentScheduleRoute,
+  AppTournamentStandingsRoute: AppTournamentStandingsRoute,
+  AppTournamentTeamsRoute: AppTournamentTeamsRoute,
   AppParentIndexRoute: AppParentIndexRoute,
   AppPlayerIndexRoute: AppPlayerIndexRoute,
+  AppSsbIndexRoute: AppSsbIndexRoute,
+  AppTournamentIndexRoute: AppTournamentIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

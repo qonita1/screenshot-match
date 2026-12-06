@@ -15,7 +15,7 @@ export function useCopilot(role: RoleId, context: AgentRequest["context"]) {
       const id = crypto.randomUUID();
       setMessages((m) => [...m, { id, author: "user", agentId, text }]);
       setPending(true);
-      const res = await agentService.send(role, { agentId, message: text, context });
+      const res = await agentService.send(role, { agentId, message: text, ...(context === undefined ? {} : { context }) });
       setMessages((m) => [
         ...m,
         {

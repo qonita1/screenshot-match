@@ -43,7 +43,7 @@ export function PlayerDashboard({ passport }: { passport: PlayerPassport }) {
       />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <FootballIdCard player={player} organizationName={organization?.name} teamName={team?.ageCategory} />
+        <FootballIdCard player={player} {...(organization ? { organizationName: organization.name } : {})} {...(team ? { teamName: team.ageCategory } : {})} />
         <div className="grid grid-cols-2 gap-4">
           <StatCard label="Laga dicatat" value={matches.length} icon={Flag} hint="Musim 2026/27" />
           <StatCard label="Prestasi" value={achievements.length} icon={Award} hint="Sejak 2022" />
@@ -53,7 +53,7 @@ export function PlayerDashboard({ passport }: { passport: PlayerPassport }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <SectionCard title="Jadwal latihan" description={team?.name} className="lg:col-span-1" contentClassName="py-1">
+        <SectionCard title="Jadwal latihan" {...(team ? { description: team.name } : {})} className="lg:col-span-1" contentClassName="py-1">
           {upcomingTraining.length ? (
             <div className="divide-y">
               {upcomingTraining.map((s) => <SessionRow key={s.id} session={s} />)}
@@ -89,7 +89,7 @@ export function PlayerDashboard({ passport }: { passport: PlayerPassport }) {
               <SectionCard title="Riwayat laga">
                 {matches.length ? (
                   <div className="grid gap-3 sm:grid-cols-2">
-                    {matches.map((m) => <MatchCard key={m.id} match={m} highlightTeam={team?.name} />)}
+                    {matches.map((m) => <MatchCard key={m.id} match={m} {...(team ? { highlightTeam: team.name } : {})} />)}
                   </div>
                 ) : (
                   <EmptyState icon={Flag} title="Belum ada laga" description="Laga dari turnamen yang kamu ikuti akan tercatat otomatis." />

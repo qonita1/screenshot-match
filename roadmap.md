@@ -1,5 +1,7 @@
 # Roadmap — Youth Football Ecosystem Platform (Phase 1 foundation)
 
+- [x] Current repair — Restore missing navigation destinations and correct strict optional-value errors; verify tests and preview (34 tests passed; build OK; prototype login and Football ID navigation checked).
+
 - [ ] Stage 1 — Design system + application shell
 - [ ] Stage 2 — Landing page + authentication screens (mock, labeled)
 - [ ] Stage 3 — Role selection, onboarding, role-based navigation

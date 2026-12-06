@@ -20,12 +20,14 @@ function hrefOf(item: { to: string; params?: Record<string, string> }): string {
 /** Breadcrumbs derived from the role navigation config (single source of labels). */
 export function breadcrumbsFor(pathname: string, extraLabel?: string): Crumb[] {
   const role = roleFromPath(pathname);
-  const items = NAV[role] as ReadonlyArray<{ label: string; to: string; params?: Record<string, string> }>;
-  const home = hrefOf(items[0]);
+  const items = NAV[role];
+  const firstItem = items[0];
+  if (!firstItem) return [{ label: ROLES[role].shortLabel }];
+  const home = hrefOf(firstItem);
   const crumbs: Crumb[] = [{ label: ROLES[role].shortLabel, href: home }];
   const clean = pathname.replace(/\/$/, "");
   const match = [...items]
-    .filter((item) => item !== items[0])
+    .filter((item) => item !== firstItem)
     .find((item) => clean === hrefOf(item) || clean.startsWith(`${hrefOf(item)}/`));
   if (match) crumbs.push({ label: match.label, href: hrefOf(match) });
   if (match && clean !== hrefOf(match)) crumbs.push({ label: extraLabel ?? "Detail" });
