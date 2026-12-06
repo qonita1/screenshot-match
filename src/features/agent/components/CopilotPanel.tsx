@@ -24,8 +24,13 @@ export function CopilotPanel({ role, pathname }: CopilotPanelProps) {
   const endRef = useRef<HTMLDivElement>(null);
   const agent = AGENTS[agentId];
 
-  useEffect(() => setAgentId(DEFAULT_AGENT_BY_ROLE[role]), [role]);
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth" }), [messages, pending]);
+  useEffect(() => {
+    setAgentId(DEFAULT_AGENT_BY_ROLE[role]);
+  }, [role]);
+  useEffect(() => {
+    // Do not expose a browser wrapper's return value as React's cleanup.
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, pending]);
 
   const submit = (text: string) => {
     void send(agentId, text);
